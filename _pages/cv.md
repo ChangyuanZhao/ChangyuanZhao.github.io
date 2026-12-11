@@ -13,11 +13,11 @@ min_content_height_4k: 1200px # 4K显示器
 # 📖 Educations
 - *Nanyang Technological University, Singapore*  
 **Ph.D., Aug. 2023 – Aug. 2026**  
-◦ Supervised by Prof. Dusit Niyato
+◦ Supervised by [Prof. Dusit Niyato](https://personal.ntu.edu.sg/dniyato/)
 
 - *University of Chinese Academy of Sciences, Institute of Software, China* <br/>
 **M.Eng., Sept. 2020 – Jun. 2023**  
-◦ Supervised by Prof. Bai Xue
+◦ Supervised by [Prof. Bai Xue](https://lcs.ios.ac.cn/~xuebai/)
 
 - *University of Science and Technology of China, China* <br/>
 **B.Sc., Sept. 2016 – Jun. 2020**
@@ -26,7 +26,7 @@ min_content_height_4k: 1200px # 4K显示器
 # 📑 Research Experience
 - *Sungkyunkwan University, South Korea*  
 **Visiting Student, Mar. 2025 / May. 2026**  
-◦ Supervised by Prof. Dong In Kim
+◦ Supervised by [Prof. Dong In Kim](https://scholar.google.com/citations?user=v2chr7kAAAAJ&hl=en)
 
 
 
