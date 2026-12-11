@@ -29,11 +29,11 @@ redirect_from:
 
 # 👋 About Me {#about-me}
 
-Hi! I recently completed my Ph.D. study at the College of Computing and Data Science, Nanyang Technological University (NTU), Singapore. During my doctoral studies, I was advised by [Prof. Dusit Niyato](https://personal.ntu.edu.sg/dniyato/) (IEEE Fellow).
+Hi! I will join Sungkyunkwan University (SKKU), South Korea, as a postdoctoral researcher working with [Prof. Dong In Kim](https://scholar.google.com/citations?user=v2chr7kAAAAJ&hl=en) (IEEE Life Fellow).
 
-Prior to that, I received my B.Sc. degree from the University of Science and Technology of China, China, and my M.Eng. degree from the University of Chinese Academy of Sciences, Institute of Software, China, where I was advised by [Prof. Bai Xue](https://lcs.ios.ac.cn/~xuebai/).
+I recently completed my Ph.D. at the College of Computing and Data Science, Nanyang Technological University (NTU), Singapore. Before that, I received my B.Sc. from the University of Science and Technology of China and my M.Eng. from the University of Chinese Academy of Sciences, where I studied at the Institute of Software, Chinese Academy of Sciences.
 
-My research focuses on Generative AI (GenAI) and Large Language Models (LLMs) for wireless communications and intelligent networking. In particular, I am interested in how next-generation networks can support GenAI and LLM services, and how GenAI and LLMs can enhance the performance, security, and reliability of future communication systems.
+My current research focuses on AI for spectrum sensing, modeling, and management in low-altitude wireless networks. My broader interests include generative AI (GenAI) and large language models (LLMs) for wireless communications and intelligent networking. In particular, I study how next-generation networks can support GenAI and LLM services and how these models can improve the performance, security, and reliability of future communication systems.
 
 I have published several papers with total <a href='https://scholar.google.com/citations?user=FI6q53MAAAAJ'>google scholar </a> <a href='https://scholar.google.com/citations?user=FI6q53MAAAAJ'><img src="https://badgen.net/https/{{ url | remove: 'https://' }}"></a>. Please see my <a href='https://scholar.google.com/citations?user=FI6q53MAAAAJ'>Google Scholar</a> profile for more details.
 
@@ -72,16 +72,16 @@ url: 是https://raw.githubusercontent.com/ChangyuanZhao/ChangyuanZhao.github.io/
 - *2026.05*: &nbsp;📖📖 I am back in Suwon, South Korea, for another visit to Sungkyunkwan University. Many thanks to [Prof. Dong In Kim](https://scholar.google.com/citations?user=v2chr7kAAAAJ&hl=en).
 - *2026.03*: &nbsp;🎉🎉Two first-author papers have been accepted by the IEEE Communications Magazine.
 - *2026.02*: &nbsp;🎉🎉One first-author paper has been accepted by the IEEE Journal on Selected Areas in Communications.
-- *2026.01*: &nbsp;🎉🎉One first-author paper has been accepted by the IEEE Transactions on Cognitive Communications and Networking. Thanks Prof. Dusit and Prof. Kim!
+- *2026.01*: &nbsp;🎉🎉One first-author paper has been accepted by the IEEE Transactions on Cognitive Communications and Networking. Thanks Prof. Kim!
 - *2025.12*: &nbsp;🎉🎉 Honored to receive the Exemplary Reviewer Award, IEEE Transactions on Network Science and Engineering (TNSE), 2025. Many thanks to the TNSE community for the recognition.
-- *2025.12*: &nbsp;🎉🎉One first-author paper has been accepted by the IEEE Transactions on Mobile Computing. Thanks Prof. Dusit and Prof. Kim!
-- *2025.08*: &nbsp;🎉🎉 One first-author paper has been accepted by the IEEE Wireless Communications. Thanks Prof. Dusit and Prof. Kim!
+- *2025.12*: &nbsp;🎉🎉One first-author paper has been accepted by the IEEE Transactions on Mobile Computing. Thanks Prof. Kim!
+- *2025.08*: &nbsp;🎉🎉 One first-author paper has been accepted by the IEEE Wireless Communications. Thanks Prof. Kim!
 - *2025.07*: &nbsp;🎉🎉 Two papers have been accepted to the 2025 IEEE Global Communications Conference (GLOBECOM) — looking forward to seeing you in Taipei, Taiwan, this December!
-- *2025.05*: &nbsp;🎉🎉 One co-authored paper has been awarded the Best Paper Award in the 21st International Wireless Communications & Mobile Computing Conference. Thanks Prof. Dusit and Dr. Jiacheng!
-- *2025.03*: &nbsp;🎉🎉 One co-authored paper has been accepted by the IEEE Internet of Things Journal. Thanks Prof. Dusit and Prof. Geng Sun!
+- *2025.05*: &nbsp;🎉🎉 One co-authored paper has been awarded the Best Paper Award in the 21st International Wireless Communications & Mobile Computing Conference. Thanks Dr. Jiacheng!
+- *2025.03*: &nbsp;🎉🎉 One co-authored paper has been accepted by the IEEE Internet of Things Journal. Thanks Prof. Geng Sun!
 - *2025.03*: &nbsp;📖📖 I arrive in Suwon, South Korea, and will start the visit at Sungkyunkwan University, hosted by [Prof. Dong In Kim](https://scholar.google.com/citations?user=v2chr7kAAAAJ&hl=en).
 - *2024.12*: &nbsp;🎉🎉 One first-author paper has been accepted to the 39th Annual AAAI Conference on Artificial Intelligence — see you in Philadelphia, Pennsylvania, USA, next March!
-- *2024.11*: &nbsp;🎉🎉 One first-author paper has been accepted by the IEEE Wireless Communications. Thanks Prof. Dusit and Prof. Jiawen!
+- *2024.11*: &nbsp;🎉🎉 One first-author paper has been accepted by the IEEE Wireless Communications. Thanks and Prof. Jiawen!
 {: .news-list }
 
 <style>
