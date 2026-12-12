@@ -29,7 +29,7 @@ redirect_from:
 
 # 👋 About Me {#about-me}
 
-Hi! I will join Sungkyunkwan University (SKKU), South Korea, as a postdoctoral researcher working with [Prof. Dong In Kim](https://scholar.google.com/citations?user=v2chr7kAAAAJ&hl=en) (IEEE Life Fellow).
+Hi! I am currently a postdoctoral researcher at Sungkyunkwan University (SKKU), South Korea, working with [Prof. Dong In Kim](https://scholar.google.com/citations?user=v2chr7kAAAAJ&hl=en) (IEEE Life Fellow).
 
 I recently completed my Ph.D. at the College of Computing and Data Science, Nanyang Technological University (NTU), Singapore. Before that, I received my B.Sc. from the University of Science and Technology of China and my M.Eng. from the University of Chinese Academy of Sciences, where I studied at the Institute of Software, Chinese Academy of Sciences.
 
