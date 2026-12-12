@@ -25,6 +25,10 @@ min_content_height_4k: 1200px # 4K显示器
 
 # 📑 Research Experience
 - *Sungkyunkwan University, South Korea*  
+**Postdoctoral Researcher, Dec. 2026 - Now**  
+◦ Supervised by [Prof. Dong In Kim](https://scholar.google.com/citations?user=v2chr7kAAAAJ&hl=en)
+
+- *Sungkyunkwan University, South Korea*  
 **Visiting Student, Mar. 2025 / May. 2026**  
 ◦ Supervised by [Prof. Dong In Kim](https://scholar.google.com/citations?user=v2chr7kAAAAJ&hl=en)
 
