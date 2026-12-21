@@ -86,7 +86,7 @@ url: 是https://raw.githubusercontent.com/ChangyuanZhao/ChangyuanZhao.github.io/
 
 <style>
   /* 默认只显示前 13 条，想改数量就改这里的 14 = 13+1 */
-  .news-list > li:nth-child(n+14) { display: none; }
+  .news-list > li:nth-child(n+11) { display: none; }
   .news-list.news-expanded > li:nth-child(n+14) { display: list-item; }
 
   .news-toggle {
