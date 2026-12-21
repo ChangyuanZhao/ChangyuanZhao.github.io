@@ -115,6 +115,8 @@ min_content_height_4k: 1200px # 4K显示器
 })();
 </script>
 
+- *2026.12* Young Scientist Award at the *International Conference on Ubiquitous Communication (Ucom 2026)* on Dec. 16–18, 2026, Hong Kong, China.
+![Young_Scientist_Award_Ucom_2026](./images/BP/ucom2026.png)
 
 - *2026.08* Outstanding Paper Award in the *20th International Symposium on Wireless Communication Systems (ISWCS 2026)* on Aug. 24–26, 2026, Gold Coast, Australia.
 ![BP_CAICE_2026](./images/BP/iswc.png)
