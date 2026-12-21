@@ -64,7 +64,7 @@ url: 是https://raw.githubusercontent.com/ChangyuanZhao/ChangyuanZhao.github.io/
 # 🔥 News
 
 - *2026.12*: &nbsp;🏆🎉 I am honored to receive the **Ucom 2026 Young Scientist Award** at the [International Conference on Ubiquitous Communication (Ucom 2026)](https://www.ucom.org.cn/) in Hong Kong, China.
-- *2026.12*: &nbsp;🎤🎉 I was honored to deliver an invited talk entitled *Toward Spectrum World Models for Low-Altitude Wireless Networks: From Generative Perception to Proactive Management* at the Young Scientists Forum of [Ucom 2026](https://www.ucom.org.cn/) in Hong Kong, China.
+- *2026.12*: &nbsp;🎤🎉 I was honored to deliver an invited talk entitled *Toward Spectrum World Models for Low-Altitude Wireless Networks: From Generative Perception to Proactive Management* at [Ucom 2026](https://www.ucom.org.cn/) in Hong Kong, China.
 - *2026.11*: &nbsp;🎉🎉 I am serving as the Lead Guest Editor for the Special Issue on [Advanced AI for Reasoning and Decision-Making in Intelligent Radio Access Networks](https://link.springer.com/collections/dbddibffeb) in the *Journal on Advances in Signal Processing*. Submissions are open until September 30, 2027.
 - *2026.11*: &nbsp;🎉🎉 I am co-chairing the **2nd Workshop on Low-Altitude Wireless Networks (LAWN)** at [IEEE ICC 2027](https://icc2027.ieee-icc.org/). We welcome paper submissions by January 17, 2027.
 - *2026.11*: &nbsp;🎉🎉One first-author paper has been accepted by the IEEE Transactions on Mobile Computing.
