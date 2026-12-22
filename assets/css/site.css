@@ -194,7 +194,15 @@ h2 { font-size: clamp(1.58rem, 2.35vw, 1.86rem); }
 :is(h1, h2):has(> .heading-icon) { display: flex; align-items: baseline; }
 .heading-icon { flex: 0 0 1.67em; font: .7em/1 "Segoe UI Emoji", "Apple Color Emoji", sans-serif; }
 .page-content > section + section, .cv h2 { margin-top: 2.5rem; }
-.citation-badge { vertical-align: -.2em; height: 1.08em; width: 5.1em; object-fit: contain; }
+.citation-badge {
+  /* Reserve the same space for the live badge and its alternate text. */
+  display: inline-block;
+  width: 5.1em;
+  height: 1.08em;
+  line-height: 1;
+  vertical-align: -.2em;
+  object-fit: contain;
+}
 #about-me { text-wrap: pretty; }
 #about-me p:first-of-type a { white-space: nowrap; }
 #news h2 { margin-bottom: .35rem; }
