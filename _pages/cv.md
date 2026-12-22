@@ -4,7 +4,7 @@ permalink: /cv/
 layout: default
 ---
 
-# 📖 Educations
+<h1 id="-educations"><span class="heading-icon" aria-hidden="true">📖</span> Educations</h1>
 
 - *Nanyang Technological University, Singapore*<br>
 **Ph.D., Aug. 2023 – Aug. 2026**<br>
@@ -17,7 +17,7 @@ layout: default
 - *University of Science and Technology of China, China* <br/>
 **B.Sc., Sept. 2016 – Jun. 2020**
 
-## 📑 Research Experience
+<h2 id="-research-experience"><span class="heading-icon" aria-hidden="true">📑</span> Research Experience</h2>
 
 - *Sungkyunkwan University, South Korea*<br>
 **Postdoctoral Researcher, Dec. 2026 - Now**<br>
@@ -28,6 +28,6 @@ layout: default
 ◦ Supervised by [Prof. Dong In Kim](https://scholar.google.com/citations?user=v2chr7kAAAAJ&hl=en)
 
 
-## 🎖 Honors and Awards
+<h2 id="-honors-and-awards"><span class="heading-icon" aria-hidden="true">🎖</span> Honors and Awards</h2>
 
 {% include awards.html %}

@@ -2,6 +2,7 @@
 const preference = 'personal-view';
 const portrait = document.querySelector('.portrait img');
 let busy = false;
+let closeView;
 
 // Only the opt-in flag is stored in localStorage. IndexedDB can retain the
 // non-exportable CryptoKey without saving the original link or its text.
@@ -27,7 +28,7 @@ function isSaved() {
 }
 
 async function display(key) {
-  if (busy || !key) return;
+  if (busy || closeView || !key) return;
   busy = true;
   try {
     const response = await fetch('/assets/personal.bin', { cache: 'no-store' });
@@ -36,13 +37,15 @@ async function display(key) {
     const html = await crypto.subtle.decrypt(
       { name: 'AES-GCM', iv: payload.slice(0, 12) }, key, payload.slice(12)
     );
-    const panel = document.createElement('dialog');
+    const panel = document.createElement('section');
     panel.className = 'personal-sheet';
     panel.lang = 'zh-Hans';
     panel.setAttribute('aria-label', '私人页面');
-    panel.innerHTML = '<form method="dialog"><label><input type="checkbox"> 记住这台设备</label>' +
-      '<button type="submit" autofocus>关闭</button></form>' +
+    panel.innerHTML = '<div class="personal-toolbar"><label><input type="checkbox"> 记住这台设备</label>' +
+      '<button type="button">收起</button></div>' +
       '<iframe title="私人页面" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>';
+    const frame = panel.querySelector('iframe');
+    const collapse = panel.querySelector('button');
     const remember = panel.querySelector('input');
     remember.checked = isSaved();
     remember.addEventListener('change', async () => {
@@ -60,24 +63,54 @@ async function display(key) {
         remember.parentNode.textContent = '无法更改设置，请检查浏览器的站点存储权限。';
       }
     });
-    const closeWithEscape = event => {
-      if (event.key === 'Escape' && panel.open) {
-        event.preventDefault();
-        panel.close();
+    const previousY = window.scrollY;
+    // A change from two columns to one can move the maps below the viewport.
+    let visible = true;
+    const visibility = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
+    function keepVisible() {
+      if (!visible) return;
+      const bounds = frame.getBoundingClientRect();
+      if (bounds.top >= window.innerHeight || bounds.bottom <= 0) panel.scrollIntoView({ block: 'start' });
+    }
+    function onEscape(event) {
+      if (event.key === 'Escape') closeView();
+    }
+    function onFrameMessage(event) {
+      // The sandbox has an opaque origin. Accept only this frame's own events.
+      if (event.source !== frame.contentWindow) return;
+      const { type, height } = event.data || {};
+      if (type === 'view-size' && Number.isInteger(height) && height > 0) {
+        frame.style.height = height + 'px';
       }
-    };
-    document.addEventListener('keydown', closeWithEscape);
-    panel.addEventListener('close', () => {
-      document.removeEventListener('keydown', closeWithEscape);
+      if (type === 'view-close') closeView();
+    }
+    function removePanel() {
+      visibility.disconnect();
+      window.removeEventListener('resize', keepVisible);
+      window.removeEventListener('message', onFrameMessage);
+      window.removeEventListener('pagehide', removePanel);
+      document.removeEventListener('keydown', onEscape);
       panel.remove();
-      busy = false;
-    });
-    panel.querySelector('iframe').srcdoc = new TextDecoder().decode(html);
-    document.body.append(panel);
-    panel.showModal();
+      closeView = null;
+    }
+    closeView = () => {
+      removePanel();
+      window.scrollTo(0, previousY);
+    };
+    collapse.addEventListener('click', closeView);
+    window.addEventListener('resize', keepVisible);
+    window.addEventListener('message', onFrameMessage);
+    window.addEventListener('pagehide', removePanel);
+    document.addEventListener('keydown', onEscape);
+    frame.srcdoc = new TextDecoder().decode(html);
+    document.getElementById('main-content').append(panel);
+    panel.scrollIntoView({ block: 'start' });
+    visibility.observe(frame);
+    collapse.focus({ preventScroll: true });
   } catch {
-    busy = false;
     window.alert('链接未能打开。请检查网络和完整链接，再重新打开。');
+  } finally {
+    busy = false;
   }
 }
 
@@ -96,8 +129,10 @@ portrait.addEventListener('click', async () => {
   const now = performance.now();
   taps = now - lastTap < 650 ? taps + 1 : 1;
   lastTap = now;
-  if (taps === 5 && isSaved()) {
+  if (taps === 5) {
     taps = 0;
+    if (closeView) return closeView();
+    if (!isSaved()) return;
     const key = await deviceKey('read').catch(() => null);
     if (key) await display(key);
     else localStorage.removeItem(preference);

@@ -28,6 +28,7 @@
   // Keep section links and the browser's own Back / Forward behavior.
   const sections = [...document.querySelectorAll('main > section[id]')];
   if (sections.length) {
+    const revision = new URL(document.currentScript.src).search;
     const checkView = async () => {
       const token = location.hash.match(/^#~([A-Za-z0-9_-]{43})$/)?.[1];
       if (token) history.replaceState(history.state, '', location.pathname + location.search);
@@ -35,7 +36,7 @@
         try { if (!localStorage.getItem('personal-view')) return; }
         catch { return; }
       }
-      const view = await import('./personal.js');
+      const view = await import('./personal.js' + revision);
       if (token) view.openLink(token);
     };
     checkView();
@@ -44,8 +45,9 @@
     const anchors = [...nav.querySelectorAll('a[href*="#"]')];
     const highlight = () => {
       let active = sections[0];
+      const start = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 1;
       for (const section of sections) {
-        if (section.getBoundingClientRect().top <= nav.closest('header').offsetHeight + 42) active = section;
+        if (section.getBoundingClientRect().top <= start) active = section;
       }
       if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
         active = sections[sections.length - 1];
