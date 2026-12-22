@@ -7,6 +7,7 @@
 
 # Site Settings
 title                    : "Changyuan Zhao (赵常源)"
+url                      : "https://changyuanzhao.github.io"
 description              : "'Research is what I'm doing when I don't know what I'm doing.' – Wernher von Braun"
 repository               : "ChangyuanZhao/ChangyuanZhao.github.io"
 google_scholar_stats_use_cdn : true
@@ -66,6 +67,12 @@ include:
   - _pages
   - files
 exclude:
+  - .work
+  - .private
+  - assets/data/travel.json
+  - tools
+  - README.md
+  - Gemfile.lock
   - docs
   - google_scholar_crawler
   - "*.sublime-project"
@@ -154,6 +161,7 @@ whitelist:
   - jekyll-gist
   - jekyll-feed
   - jemoji
+  - jekyll-redirect-from
 
 
 # HTML Compression

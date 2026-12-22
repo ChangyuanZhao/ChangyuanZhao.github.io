@@ -1,0 +1,16 @@
+<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {% case include.name %}
+    {% when 'location' %}
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+    {% when 'mail' %}
+      <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
+    {% when 'github' %}
+      <path d="M8.6 21.4v-3.1c0-1.2.4-1.9.8-2.3-3.5-.4-6.2-1.4-6.2-6.1 0-1.3.5-2.6 1.4-3.5-.2-1.1-.3-2.4.2-3.7 0 0 1.3-.5 4.2 1.4 2-.5 4-.5 6 0 2.9-1.9 4.2-1.4 4.2-1.4.5 1.3.4 2.6.2 3.7.9.9 1.4 2.2 1.4 3.5 0 4.7-2.7 5.7-6.2 6.1.4.4.8 1.1.8 2.3v3.1M8.6 19c-4.7 1.2-4.5-2.2-6.6-2.9"/>
+    {% when 'scholar' %}
+      <path d="m1 8 11-5 11 5-11 5L1 8Zm4 2v6.5c3 3.8 11 3.8 14 0V10m3-1v7"/>
+    {% when 'orcid' %}
+      <circle cx="12" cy="12" r="10"/><circle cx="8" cy="7.5" r=".95" stroke="none" fill="currentColor"/><path d="M8 11v6M11.5 8.5V17h2a4.25 4.25 0 0 0 0-8.5h-2Z"/>
+    {% when 'search' %}
+      <circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+  {% endcase %}
+</svg>

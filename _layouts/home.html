@@ -1,0 +1,35 @@
+---
+layout: default
+---
+<section id="about-me" aria-labelledby="about-title">
+  <h1 id="about-title"><span class="heading-icon" aria-hidden="true">👋</span> About Me</h1>
+  {{ content }}
+  {% include citation.html %}
+</section>
+
+<section id="news" aria-labelledby="-news">
+  <h2 id="-news"><span class="heading-icon" aria-hidden="true">🔥</span> News</h2>
+  {% assign limit = page.news_limit | default: 10 %}
+  {% assign additional = site.data.news.size | minus: limit %}
+  <ul class="news-list">
+    {% for item in site.data.news limit: limit %}
+      {% include news-item.html %}
+    {% endfor %}
+  </ul>
+  {% if additional > 0 %}
+    <details class="earlier-news">
+      <summary><span class="when-closed">Show {{ additional }} more news</span><span class="when-open">Show less</span></summary>
+      <ul class="news-list">
+        {% for item in site.data.news offset: limit %}
+          {% include news-item.html %}
+        {% endfor %}
+      </ul>
+    </details>
+  {% endif %}
+</section>
+
+<section id="academic-service" aria-labelledby="service-title">
+  <h2 id="service-title"><span class="heading-icon" aria-hidden="true">🏛️</span> Academic Service</h2>
+  {% capture service %}{% include content/service.md %}{% endcapture %}
+  {{ service | markdownify }}
+</section>

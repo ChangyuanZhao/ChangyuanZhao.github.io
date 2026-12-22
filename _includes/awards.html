@@ -1,0 +1,19 @@
+<ul class="awards-list">
+{% for award in site.data.awards %}
+  <li>
+    <time datetime="{{ award.date | replace: '.', '-' }}">{{ award.date }}</time>
+    <div>
+      {{ award.text | markdownify }}
+      {% if award.image %}
+        {% assign certificate = award.image | prepend: '/_pages/images/' | relative_url %}
+        <details class="certificate">
+          <summary>Certificate</summary>
+          <a href="{{ certificate | escape }}" target="_blank" rel="noopener">
+            <img loading="lazy" decoding="async" src="{{ certificate | escape }}" alt="{{ award.text | markdownify | strip_html | strip | escape }}">
+          </a>
+        </details>
+      {% endif %}
+    </div>
+  </li>
+{% endfor %}
+</ul>

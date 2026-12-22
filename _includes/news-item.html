@@ -1,0 +1,4 @@
+<li>
+  <time datetime="{{ item.date | replace: '.', '-' }}">{{ item.date }}<span class="sr-only">:</span></time>
+  <div>{% if item.icon %}<span class="news-icon" aria-hidden="true">{{ item.icon }}</span> {% endif %}{{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>
+</li>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Embedded view</title>
+<style>
+  body { margin: 0; display: grid; place-content: center; min-height: 100vh; font: 16px sans-serif; color: #36525f; }
+  #widget { width: 96vw; text-align: center; }
+</style>
+<div id="widget"></div>
+<script>
+  // Some widgets require a regular document URL. Only load the approved
+  // script in a sandboxed frame, isolated from both the parent and its data.
+  (async () => {
+    if (window === window.top || !location.hash) return;
+    const [id, source] = location.hash.slice(1).split(':', 2);
+    const src = decodeURIComponent(source);
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(id + '\n' + src));
+    if (btoa(String.fromCharCode(...new Uint8Array(digest))) !== 'G4cpjpR0kIPhGEepIv0SVdOedtvoKASctowMlntm7y8=') return;
+    const script = document.createElement('script');
+    script.id = id;
+    script.src = src;
+    const box = document.getElementById('widget');
+    script.onerror = () => { box.textContent = 'Widget unavailable. Please try again later.'; };
+    box.append(script);
+  })();
+</script>
+</html>

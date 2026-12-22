@@ -1,0 +1,51 @@
+---
+layout: default
+---
+<h1 id="-selected-publications"><span class="heading-icon" aria-hidden="true">📝</span> Selected Publications</h1>
+
+<form id="paper-filters" role="search" aria-label="Publications" hidden>
+  <label class="query">
+    {% include icon.html name="search" %}
+    <input type="search" aria-label="Search papers" placeholder="Search titles, authors or venues" autocomplete="off">
+  </label>
+  <select aria-label="Publication type" name="type">
+    <option value="">All types</option>
+    <option value="Journal">Journal &amp; Magazine</option>
+    <option value="Conference">Conference</option>
+  </select>
+  <select aria-label="Publication year" name="year">
+    <option value="">All years</option>
+    {% assign years = site.data.publications | map: 'year' | uniq | sort | reverse %}
+    {% for year in years %}<option>{{ year }}</option>{% endfor %}
+  </select>
+  <div class="filter-status" hidden>
+    <span role="status" aria-live="polite"></span>
+    <button type="reset">Clear filters</button>
+  </div>
+</form>
+
+{% assign categories = 'Journal,Conference' | split: ',' %}
+{% for category in categories %}
+  {% assign papers = site.data.publications | where: 'type', category | reverse %}
+  {% assign group_years = papers | map: 'year' | uniq | sort | reverse %}
+  {% if papers.size > 0 %}
+    <section class="paper-group" data-type="{{ category }}">
+      {% if category == 'Journal' %}
+        <h2 id="-journal--magazine-papers"><span class="heading-icon" aria-hidden="true">📰</span> Journal &amp; Magazine Papers</h2>
+      {% else %}
+        <h2 id="-conference-papers"><span class="heading-icon" aria-hidden="true">🎤</span> Conference Papers</h2>
+      {% endif %}
+      {% for year in group_years %}
+        {% assign entries = papers | where: 'year', year %}
+        <div class="paper-year" data-year="{{ year }}">
+          <h3>{{ year }}</h3>
+          <ul>
+            {% for pub in entries %}
+              {% include publication-entry.html %}
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
+{% endfor %}

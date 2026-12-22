@@ -1,21 +1,13 @@
-# main links links
 main:
   - title: "About Me"
     url: "/#about-me"
-
   - title: "News"
-    url: "/#-news"
-    
+    url: "/#news"
   - title: "Academic Service"
     url: "/#academic-service"
-
   - title: "Publications"
     url: "/publications/"
-
   - title: "CV"
     url: "/cv/"
-
   - title: "Teaching"
     url: "/teaching/"
-
-

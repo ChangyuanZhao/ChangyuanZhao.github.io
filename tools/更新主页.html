@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>更新主页 · Changyuan Zhao</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.65 "Microsoft YaHei", system-ui, sans-serif; color: #233c52; background: #f6fafb; }
+  main { width: min(1060px, 91vw); margin: 3rem auto; }
+  header, .actions, nav, footer { display: flex; align-items: center; gap: .85rem; flex-wrap: wrap; }
+  header { justify-content: space-between; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.16rem; }
+  p { margin-block: .65rem; color: #456073; }
+  a { color: #036b7a; text-underline-offset: .23em; }
+  button, .primary { cursor: pointer; background: #056b74; color: #fff; padding: .55rem 1.15rem; border: 0; border-radius: .42rem; text-decoration: none; }
+  nav { margin-block: 1.8rem 1.2rem; border-bottom: 1px solid #cad8df; }
+  nav button { border-radius: 0; padding: .5rem .7rem; border-bottom: 3px solid transparent; color: #43596d; background: transparent; }
+  nav [aria-pressed="true"] { border-bottom-color: #056b74; color: #056b74; font-weight: bold; }
+  button:hover, a:hover { filter: brightness(.82); }
+  .workbench { display: grid; grid-template-columns: 1fr .92fr; align-items: start; gap: 1.9rem; }
+  .output { padding: 1.25rem 1.45rem; background: #fff; border: 1px solid #d5e1e6; border-radius: .65rem; }
+  label { display: block; margin-bottom: .85rem; font-weight: 600; }
+  input, select, textarea, button { font: inherit; }
+  input, select, textarea { font-weight: 400; display: block; margin-top: .28rem; padding: .55rem .7rem; border-radius: .45rem; background: #fff; color: #19334b; border: 1px solid #b1c6cf; width: 100%; min-width: 0; }
+  :focus-visible { outline: 3px solid #138d9f; outline-offset: 3px; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+  small { color: #526b79; font-weight: 400; }
+  textarea { min-height: 5rem; line-height: 1.5; resize: vertical; }
+  #entry { min-height: 15rem; margin-block: 1rem; background: #f6fafb; border: 1px solid #e0eaef; font: 14px/1.6 Consolas, monospace; }
+  #result { min-height: 1.5rem; font-size: .94rem; color: #056b74; }
+  footer { border-top: 1px solid #cad8df; margin-top: 2rem; padding-top: 1rem; }
+  [hidden] { display: none !important; }
+  @media (max-width: 760px) { main { margin-top: 1.3rem; } .workbench { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
+  @media (max-width: 450px) { .pair { grid-template-columns: minmax(0, 1fr); gap: 0; } nav { gap: .3rem; } }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>更新主页</h1><a href="https://changyuanzhao.github.io/" target="_blank" rel="noopener">查看线上主页</a></header>
+  <p>选好栏目，填完后复制条目，在 GitHub 对应文件里粘贴并提交。填写内容只在本页处理，刷新即清空。</p>
+  <nav aria-label="新增条目">
+    <button data-file="news" aria-pressed="true">新闻</button>
+    <button data-file="publications" aria-pressed="false">论文</button>
+    <button data-file="awards" aria-pressed="false">奖项</button>
+    <button data-file="service" aria-pressed="false">学术服务</button>
+  </nav>
+  <div class="workbench">
+    <div>
+      <form id="news">
+        <div class="pair">
+          <label>年月<input type="month" name="date" required></label>
+          <label>图标 <small>可选</small><input name="icon" value="🎉🎉"></label>
+        </div>
+        <label>新闻正文<textarea name="text" required rows="6" placeholder="输入英文正文，无需手写日期或项目符号"></textarea></label>
+        <p>可以用 **加粗**、*斜体* 和 [链接文字](网址)。首页显示条数由简介文件的 news_limit 控制。</p>
+      </form>
+      <form id="publications" hidden>
+        <label>标题<textarea name="title" required rows="2"></textarea></label>
+        <label>论文链接<input name="url" type="url" required placeholder="https://doi.org/…"></label>
+        <div class="pair">
+          <label>类型<select name="type"><option value="Journal">期刊或杂志</option><option value="Conference">会议</option></select></label>
+          <label>年份<input name="year" type="number" min="1900" max="9999" required></label>
+        </div>
+        <label>期刊或会议全称<input name="venue" required></label>
+        <label>简称<input name="short" placeholder="例如 TMC" required></label>
+        <label>作者 <small>按原顺序，每行一个名字，或用逗号分隔</small><textarea name="authors" rows="4" required></textarea></label>
+        <label>代码链接 <small>可选</small><input name="code" type="url"></label>
+      </form>
+      <form id="awards" hidden>
+        <label>年月<input type="month" name="date" required></label>
+        <label>获奖信息<textarea name="text" required rows="4"></textarea></label>
+        <label>证书图片 <small>可选，填写相对文件名，区分大小写</small><input name="image" placeholder="例如 award.png 或 BP/award.png"></label>
+        <p>有新证书时，先<a href="https://github.com/ChangyuanZhao/ChangyuanZhao.github.io/upload/main/_pages/images" target="_blank" rel="noopener">上传至 _pages/images</a>，再填入文件名。</p>
+      </form>
+      <form id="service" hidden>
+        <label>职务<input name="role" placeholder="例如 Workshop Co-Chair" required></label>
+        <label>服务内容<textarea name="text" rows="5" required placeholder="填写期刊、会议、年份等，可用 [名称](链接)"></textarea></label>
+      </form>
+    </div>
+    <section class="output">
+      <h2 id="where"></h2>
+      <p id="instruction"></p>
+      <textarea readonly id="entry" spellcheck="false" aria-label="待复制条目"></textarea>
+      <div class="actions">
+        <button id="copy" type="button">复制条目</button>
+        <a id="edit" target="_blank" rel="noopener">前往 GitHub 编辑</a>
+      </div>
+      <p id="result" role="status"></p>
+      <small>提交前先检查 Preview changes 或 Changes。只有在 GitHub 点击 Commit changes 才会发布。</small>
+    </section>
+  </div>
+  <footer>
+    <strong>修改现有内容</strong>
+    <a data-path="_pages/about.md">简介</a>
+    <a data-path="_config.yml">侧栏与联系方式</a>
+    <a data-path="_pages/cv.md">教育与经历</a>
+    <a data-path="_pages/teaching.md">教学</a>
+    <a data-path="_data/navigation.yml">导航</a>
+  </footer>
+</main>
+<script>
+  const editRoot = 'https://github.com/ChangyuanZhao/ChangyuanZhao.github.io/edit/main/';
+  const paths = {
+    news: '_data/news.yml',
+    publications: '_data/publications.yml',
+    awards: '_data/awards.yml',
+    service: '_includes/content/service.md'
+  };
+  const entry = document.querySelector('#entry');
+  const result = document.querySelector('#result');
+  const now = new Date();
+  document.querySelectorAll('[type=month]').forEach(input => {
+    input.value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+  });
+  document.querySelector('[name=year]').value = now.getFullYear();
+  document.querySelectorAll('[data-path]').forEach(a => {
+    a.href = editRoot + a.dataset.path;
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+
+  let current = document.getElementById('news');
+  function generate() {
+    const data = Object.fromEntries(new FormData(current));
+    const line = key => data[key].replace(/\s*\r?\n\s*/g, ' ').trim();
+    const quote = key => JSON.stringify(line(key));
+    let lines = [];
+    if (current.id === 'publications') {
+      const authors = data.authors.split(/[,，;；\r\n]+/).map(name => name.trim()).filter(Boolean);
+      lines = ['- title: ' + quote('title'), '  url: ' + quote('url'), '  type: ' + quote('type'),
+        '  year: ' + line('year'), '  venue: ' + quote('venue'), '  short: ' + quote('short'), '  authors:',
+        ...authors.map(name => '    - ' + JSON.stringify(name))];
+      if (line('code')) lines.push('  code: ' + quote('code'));
+    } else if (current.id === 'service') {
+      lines = ['- **' + line('role') + '**, ' + line('text')];
+    } else {
+      lines = ['- date: "' + data.date.replace('-', '.') + '"'];
+      if (data.icon?.trim()) lines.push('  icon: ' + quote('icon'));
+      lines.push('  text: >-', '    ' + line('text'));
+      if (data.image?.trim()) lines.push('  image: ' + quote('image'));
+    }
+    entry.value = lines.join('\n') + '\n';
+    result.textContent = '';
+  }
+
+  function choose(section) {
+    document.querySelectorAll('form').forEach(form => { form.hidden = form.id !== section; });
+    document.querySelectorAll('[data-file]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.file === section)));
+    current = document.getElementById(section);
+    document.querySelector('#where').textContent = paths[section];
+    document.querySelector('#instruction').textContent = section === 'publications'
+      ? '在文件末尾另起一行粘贴。同年新增论文会排在前面。'
+      : section === 'service' ? '在现有列表的合适位置，另起一行粘贴。'
+      : '在第一条记录之前粘贴，保留每行原有缩进。';
+    document.querySelector('#edit').href = editRoot + paths[section];
+    generate();
+  }
+  document.querySelectorAll('[data-file]').forEach(btn => btn.onclick = () => choose(btn.dataset.file));
+  document.querySelectorAll('form').forEach(form => {
+    form.addEventListener('input', generate);
+    form.addEventListener('submit', e => e.preventDefault());
+  });
+  document.querySelector('#copy').onclick = async () => {
+    if (!current.reportValidity()) return;
+    for (const input of current.querySelectorAll('[required]')) {
+      if (!input.value.trim() || (input.name === 'authors' && !input.value.replace(/[,，;；\s]/g, ''))) {
+        input.focus();
+        result.textContent = '请补全必填内容。';
+        return;
+      }
+    }
+    generate();
+    try {
+      await navigator.clipboard.writeText(entry.value);
+      result.textContent = '已复制。请打开右侧的 GitHub 编辑链接，粘贴后提交。';
+    } catch {
+      entry.focus();
+      entry.select();
+      result.textContent = '已选中条目，请按 Ctrl+C 复制。';
+    }
+  };
+  choose('news');
+</script>
+</body>
+</html>

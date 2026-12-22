@@ -1,3 +1,13 @@
 _site/
 push.sh
 .DS_Store
+.work/
+.private/
+_data/travel.yml
+assets/data/travel.json
+*.key
+*.url
+.jekyll-cache/
+.sass-cache/
+.bundle/
+vendor/
